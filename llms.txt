@@ -1,0 +1,21 @@
+# Power Sample Energy Audit
+
+> Integrate timestamped power readings into an exact rational energy estimate while excluding unsupported sampling gaps.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Strictly increasing integer epoch seconds, nonnegative milliwatt samples, and a positive maximum sample interval.
+- Output: Trapezoid-estimated energy in milliwatt-hours, time-weighted mean power, covered and excluded duration, and gap count.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Assumes linear interpolation only between accepted adjacent samples. No extrapolation before or after the inventory; excluded gaps contribute no estimated energy. Not a certified power meter, battery safety calculation or electrical installation recommendation.
